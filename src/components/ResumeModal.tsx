@@ -151,17 +151,17 @@ CERTIFICATIONS & ACHIEVEMENTS:
         initial={{ opacity: 0, scale: 0.95, y: 30 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 30 }}
-        className="relative w-full max-w-4xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl z-20 flex flex-col max-h-[92vh] overflow-hidden"
+        className="relative w-full max-w-4xl rounded-3xl bg-white  border border-slate-200  shadow-2xl z-20 flex flex-col max-h-[92vh] overflow-hidden"
       >
         
         {/* Header Block with Actions */}
-        <div className="p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print shrink-0">
+        <div className="p-4 sm:p-6 border-b border-slate-100  bg-slate-50  flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print shrink-0">
           <div>
-            <h3 className="text-lg font-bold font-display text-slate-900 dark:text-white flex items-center gap-2">
+            <h3 className="text-lg font-bold font-display text-slate-900  flex items-center gap-2">
               <FileText size={20} className="text-brand-teal" />
               Muthu's Printable Resume
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-500  mt-0.5">
               Optimized for high-quality standard A4 printer paper layouts or standard recruiting exports.
             </p>
           </div>
@@ -185,7 +185,7 @@ CERTIFICATIONS & ACHIEVEMENTS:
             
             <button
               onClick={handleCopyToClipboard}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-300 flex items-center gap-1.5 cursor-pointer transition-all"
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100  hover:bg-slate-200  text-slate-700  flex items-center gap-1.5 cursor-pointer transition-all"
             >
               {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
               {copied ? 'Copied!' : 'Copy Text'}
@@ -193,7 +193,7 @@ CERTIFICATIONS & ACHIEVEMENTS:
 
             <button
               onClick={onClose}
-              className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors cursor-pointer"
+              className="p-2 rounded-full hover:bg-slate-100  text-slate-400 hover:text-slate-700  transition-colors cursor-pointer"
               aria-label="Close modal"
             >
               <X size={18} />
@@ -202,7 +202,7 @@ CERTIFICATIONS & ACHIEVEMENTS:
         </div>
 
         {/* Outer scroll container for preview */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-8 bg-slate-100 dark:bg-slate-950/80 scrollbar-none print:p-0 print:bg-white print:overflow-visible">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-8 bg-slate-100  scrollbar-none print:p-0 print:bg-white print:overflow-visible">
           {/* Paper sheet representation */}
           <div id="resume-sheet" className="w-full max-w-3xl mx-auto bg-white text-slate-900 p-8 sm:p-12 shadow-lg border border-slate-200/40 rounded-2xl print:shadow-none print:border-none print:p-0 print:rounded-none">
             

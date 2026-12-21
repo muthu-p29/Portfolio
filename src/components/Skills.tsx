@@ -149,7 +149,7 @@ const getTechLogo = (skillName: string, fallbackIcon: string) => {
     case 'GitHub':
       return (
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path fill="currentColor" className="text-slate-800 dark:text-slate-200" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          <path fill="currentColor" className="text-slate-800 " d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
         </svg>
       );
     case 'Postman':
@@ -213,7 +213,7 @@ export default function Skills() {
   });
 
   return (
-    <section id="skills" className="py-20 bg-white dark:bg-slate-950 scroll-mt-10">
+    <section id="skills" className="py-20 bg-white  scroll-mt-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Title */}
@@ -222,7 +222,7 @@ export default function Skills() {
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-lime text-brand-purple border border-brand-sage/40 dark:bg-brand-purple/40 dark:text-brand-lime dark:border-brand-purple/60 mb-2"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-lime text-brand-purple border border-brand-sage/40    mb-2"
           >
             <CheckSquare size={12} className="text-brand-teal" />
             <span>Familiar Technologies</span>
@@ -233,7 +233,7 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl md:text-4xl font-bold font-display text-slate-900 dark:text-white"
+            className="text-3xl md:text-4xl font-bold font-display text-slate-900 "
           >
             Technical <span className="text-brand-teal">Skills</span>
           </motion.h2>
@@ -250,7 +250,7 @@ export default function Skills() {
                 className={`px-4 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   selectedCategory === category.id
                     ? 'bg-brand-purple text-white shadow-sm'
-                    : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300'
+                    : 'bg-slate-100 hover:bg-slate-200   text-slate-600 '
                 }`}
               >
                 {category.name}
@@ -265,7 +265,7 @@ export default function Skills() {
               placeholder="Search skill..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-teal transition-all"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs border border-slate-200  bg-slate-50  text-slate-800  focus:outline-none focus:border-brand-teal transition-all"
             />
           </div>
         </div>
@@ -288,23 +288,23 @@ export default function Skills() {
                     exit={{ opacity: 0, scale: 0.7 }}
                     whileHover={{ scale: 1.15, rotate: 5, y: -8, z: 10 }}
                     transition={{ type: "spring", stiffness: 260, damping: 20, layout: { duration: 0.3 } }}
-                    className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl sm:rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] hover:shadow-[0_20px_40px_rgba(110,173,188,0.15)] hover:border-brand-teal/50 dark:hover:border-brand-teal/30 transition-shadow duration-300 flex items-center justify-center cursor-pointer group"
+                    className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl sm:rounded-3xl border border-slate-100  bg-white  shadow-[0_8px_30px_rgb(0,0,0,0.04)]  hover:shadow-[0_20px_40px_rgba(110,173,188,0.15)] hover:border-brand-teal/50  transition-shadow duration-300 flex items-center justify-center cursor-pointer group"
                   >
                     {/* Uniform-sized wrapper fixes the inconsistent icon rendering */}
                     <div className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 [&>svg]:w-full [&>svg]:h-full">
                       {getTechLogo(skill.name, skill.icon)}
                     </div>
 
-                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 bg-slate-950 text-white dark:bg-white dark:text-slate-950 text-xs py-2 px-3.5 rounded-2xl shadow-xl opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 pointer-events-none z-50 flex flex-col items-center gap-0.5 border border-slate-800 dark:border-slate-200">
+                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 bg-slate-950 text-white   text-xs py-2 px-3.5 rounded-2xl shadow-xl opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 pointer-events-none z-50 flex flex-col items-center gap-0.5 border border-slate-800 ">
                       <div className="flex items-center gap-1.5 whitespace-nowrap">
-                        <span className="font-semibold text-white dark:text-slate-900">{skill.name}</span>
-                        <span className="text-slate-500 dark:text-slate-400">•</span>
-                        <span className="font-mono font-bold text-brand-teal dark:text-brand-purple">{skill.level}%</span>
+                        <span className="font-semibold text-white ">{skill.name}</span>
+                        <span className="text-slate-500 ">•</span>
+                        <span className="font-mono font-bold text-brand-teal ">{skill.level}%</span>
                       </div>
-                      <span className="text-[9px] font-mono text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                      <span className="text-[9px] font-mono text-slate-400  uppercase tracking-wider">
                         {categoryDetails ? categoryDetails.name : 'Concept'}
                       </span>
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-slate-950 dark:bg-white rotate-45 border-r border-b border-slate-800 dark:border-slate-200 -mt-1.5" />
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-slate-950  rotate-45 border-r border-b border-slate-800  -mt-1.5" />
                     </div>
                   </motion.div>
                 );

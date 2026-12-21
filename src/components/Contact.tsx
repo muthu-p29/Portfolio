@@ -95,7 +95,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-white dark:bg-slate-950 scroll-mt-10">
+    <section id="contact" className="py-20 bg-white  scroll-mt-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
@@ -104,7 +104,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-lime text-brand-purple border border-brand-sage/40 dark:bg-brand-purple/40 dark:text-brand-lime dark:border-brand-purple/60 mb-2"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-lime text-brand-purple border border-brand-sage/40    mb-2"
           >
             <MessageSquare size={12} className="text-brand-teal" />
             <span>Employment Interest</span>
@@ -115,7 +115,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl md:text-4xl font-bold font-display text-slate-900 dark:text-white"
+            className="text-3xl md:text-4xl font-bold font-display text-slate-900 "
           >
             Contact <span className="text-brand-teal">Connection</span>
           </motion.h2>
@@ -130,19 +130,19 @@ export default function Contact() {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-5 p-6 sm:p-8 rounded-3xl border border-[#9FCBAD]/25 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 flex flex-col justify-between"
+            className="lg:col-span-5 p-6 sm:p-8 rounded-3xl border border-[#9FCBAD]/25  bg-white/40  flex flex-col justify-between"
           >
             <div className="space-y-6">
-              <h3 className="text-xl sm:text-2xl font-bold font-display text-[#4A4466] dark:text-brand-lime">
+              <h3 className="text-xl sm:text-2xl font-bold font-display text-[#4A4466] ">
                 Let's discuss opportunities!
               </h3>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-450 leading-relaxed font-mono">
+              <p className="text-xs sm:text-sm text-slate-500  leading-relaxed font-mono">
                 Looking for an ambitious Software Engineer Intern who excels at writing type-safe React features, configuring AWS cloud workflows, and coding high-efficiency Java REST APIs?
               </p>
               
-              <div className="space-y-4 pt-4 border-t border-slate-200/45 dark:border-slate-800/80">
+              <div className="space-y-4 pt-4 border-t border-slate-200/45 ">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-brand-lime text-brand-purple dark:bg-slate-850 dark:text-brand-lime">
+                  <div className="p-2.5 rounded-xl bg-brand-lime text-brand-purple  ">
                     <Mail size={16} />
                   </div>
                   <div>
@@ -154,7 +154,7 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-brand-lime text-brand-purple dark:bg-slate-850 dark:text-brand-lime">
+                  <div className="p-2.5 rounded-xl bg-brand-lime text-brand-purple  ">
                     <User size={16} />
                   </div>
                   <div>
@@ -172,7 +172,7 @@ export default function Contact() {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-7 p-6 sm:p-8 rounded-3xl border border-[#9FCBAD]/25 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs"
+            className="lg:col-span-7 p-6 sm:p-8 rounded-3xl border border-[#9FCBAD]/25  bg-white  shadow-xs"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               {/* Name */}
@@ -187,7 +187,7 @@ export default function Contact() {
                     name="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-xs sm:text-sm focus:outline-none focus:border-brand-teal transition-colors"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200  bg-slate-50  text-slate-800  text-xs sm:text-sm focus:outline-none focus:border-brand-teal transition-colors"
                     placeholder="E.g., Muthu P"
                   />
                 </div>
@@ -206,7 +206,7 @@ export default function Contact() {
                     name="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-xs sm:text-sm focus:outline-none focus:border-brand-teal transition-colors"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200  bg-slate-50  text-slate-800  text-xs sm:text-sm focus:outline-none focus:border-brand-teal transition-colors"
                     placeholder="E.g., muthu@gmail.com"
                   />
                 </div>
@@ -225,7 +225,7 @@ export default function Contact() {
                     name="subject"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-xs sm:text-sm focus:outline-none focus:border-brand-teal transition-colors"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200  bg-slate-50  text-slate-800  text-xs sm:text-sm focus:outline-none focus:border-brand-teal transition-colors"
                     placeholder="E.g., Software Engineering Internship Opportunity"
                   />
                 </div>
@@ -242,7 +242,7 @@ export default function Contact() {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   rows={4}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-xs sm:text-sm focus:outline-none focus:border-brand-teal transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200  bg-slate-50  text-slate-800  text-xs sm:text-sm focus:outline-none focus:border-brand-teal transition-colors"
                   placeholder="Type your message details here..."
                 />
                 {errors.message && <span className="text-[10px] text-red-500 font-mono mt-1 flex items-center gap-1"><AlertCircle size={10} /> {errors.message}</span>}

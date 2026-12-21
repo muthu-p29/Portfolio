@@ -31,13 +31,6 @@ body {
   border: 1px solid rgba(159, 203, 173, 0.3);
 }
 
-.dark .glass-panel {
-  background: rgba(26, 24, 38, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(74, 68, 102, 0.3);
-}
-
 /* Animated glow accents */
 .glow-accent {
   position: relative;
@@ -76,10 +69,6 @@ body {
 
 ::-webkit-scrollbar-track {
   background: rgba(0, 0, 0, 0.05);
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
 }
 
 ::-webkit-scrollbar-thumb {

@@ -54,12 +54,12 @@ export default function Hero({ onScrollToSection, onOpenResume }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative min-h-[92vh] flex items-center justify-center pt-20 overflow-hidden bg-radial from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900"
+      className="relative min-h-[92vh] flex items-center justify-center pt-20 overflow-hidden bg-radial from-slate-50 to-slate-100  "
     >
       {/* Decorative Blur Orbs with Resume Specific Palette Colors */}
-      <div className="absolute top-1/4 left-1/10 w-72 h-72 rounded-full bg-brand-lime/40 dark:bg-brand-lime/10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/10 w-96 h-96 rounded-full bg-brand-teal/20 dark:bg-brand-teal/10 blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-brand-sage/30 dark:bg-brand-sage/5 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 left-1/10 w-72 h-72 rounded-full bg-brand-lime/40  blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/10 w-96 h-96 rounded-full bg-brand-teal/20  blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-brand-sage/30  blur-3xl pointer-events-none" />
 
       {/* Aesthetic Thin Line Mesh */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
@@ -82,9 +82,9 @@ export default function Hero({ onScrollToSection, onOpenResume }: HeroProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="text-4xl sm:text-5xl md:text-7xl font-bold font-display tracking-tight text-neutral-900 dark:text-white"
+              className="text-4xl sm:text-5xl md:text-7xl font-bold font-display tracking-tight text-neutral-900 "
             >
-              Muthu <span className="text-brand-purple dark:text-brand-teal text-outline-glow">P</span>
+              Muthu <span className="text-brand-purple  text-outline-glow">P</span>
             </motion.h1>
 
             {/* Dynamic Typing Subhead */}
@@ -94,8 +94,8 @@ export default function Hero({ onScrollToSection, onOpenResume }: HeroProps) {
               transition={{ delay: 0.4 }}
               className="h-10 md:h-12 flex items-center justify-center"
             >
-              <span className="text-xl sm:text-2xl md:text-3xl font-display font-medium text-slate-700 dark:text-slate-300">
-                A <span className="text-brand-teal dark:text-brand-lime font-bold typing-cursor">{displayText}</span>
+              <span className="text-xl sm:text-2xl md:text-3xl font-display font-medium text-slate-700 ">
+                A <span className="text-brand-teal  font-bold typing-cursor">{displayText}</span>
               </span>
             </motion.div>
           </div>
@@ -105,7 +105,7 @@ export default function Hero({ onScrollToSection, onOpenResume }: HeroProps) {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mono"
+            className="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-500  font-mono"
           >
             <span className="flex items-center gap-1">
               <MapPin size={14} className="text-red-500" />
@@ -117,7 +117,7 @@ export default function Hero({ onScrollToSection, onOpenResume }: HeroProps) {
               B.Tech CSBS Student
             </span>
             <span className="hidden sm:inline">•</span>
-            <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200">
+            <span className="px-2 py-0.5 rounded-md bg-slate-100  font-semibold text-slate-700 ">
               CGPA: 8.4/10
             </span>
           </motion.div>
@@ -129,20 +129,20 @@ export default function Hero({ onScrollToSection, onOpenResume }: HeroProps) {
             transition={{ delay: 0.6 }}
             className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 w-full max-w-2xl mt-4 text-left"
           >
-            <div className="p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 shadow-sm hover:translate-y-[-2px] transition-all">
+            <div className="p-4 rounded-xl border border-slate-100  bg-white/70  shadow-sm hover:translate-y-[-2px] transition-all">
               <span className="text-xs font-mono text-brand-teal uppercase">Experience</span>
-              <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1">Full-Stack Intern</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Skill Rank Inc., USA</p>
+              <p className="text-sm font-semibold text-slate-800  mt-1">Full-Stack Intern</p>
+              <p className="text-xs text-slate-500 ">Skill Rank Inc., USA</p>
             </div>
-            <div className="p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 shadow-sm hover:translate-y-[-2px] transition-all">
-              <span className="text-xs font-mono text-brand-purple dark:text-brand-lime uppercase">Academics</span>
-              <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1">B.Tech CSBS</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">CGPA: 8.4 (2022-2026)</p>
+            <div className="p-4 rounded-xl border border-slate-100  bg-white/70  shadow-sm hover:translate-y-[-2px] transition-all">
+              <span className="text-xs font-mono text-brand-purple  uppercase">Academics</span>
+              <p className="text-sm font-semibold text-slate-800  mt-1">B.Tech CSBS</p>
+              <p className="text-xs text-slate-500 ">CGPA: 8.4 (2022-2026)</p>
             </div>
-            <div className="col-span-2 md:col-span-1 p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 shadow-sm hover:translate-y-[-2px] transition-all flex flex-col justify-center">
+            <div className="col-span-2 md:col-span-1 p-4 rounded-xl border border-slate-100  bg-white/70  shadow-sm hover:translate-y-[-2px] transition-all flex flex-col justify-center">
               <span className="text-xs font-mono text-green-500 uppercase">Achievements</span>
-              <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 mt-0.5">1st Place Hackathon 🏆</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">State-Level Winner</p>
+              <p className="text-sm font-semibold text-slate-800  mt-0.5">1st Place Hackathon 🏆</p>
+              <p className="text-xs text-slate-500 ">State-Level Winner</p>
             </div>
           </motion.div>
 
@@ -163,7 +163,7 @@ export default function Hero({ onScrollToSection, onOpenResume }: HeroProps) {
             
             <button
               onClick={onOpenResume}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-medium border-2 border-slate-300 dark:border-slate-700 hover:border-brand-teal text-slate-700 dark:text-slate-200 hover:text-brand-teal bg-white/80 dark:bg-slate-900/80 transition-all cursor-pointer"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-medium border-2 border-slate-300  hover:border-brand-teal text-slate-700  hover:text-brand-teal bg-white/80  transition-all cursor-pointer"
             >
               View & Print Resume
               <FileText size={18} />
@@ -175,13 +175,13 @@ export default function Hero({ onScrollToSection, onOpenResume }: HeroProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8 }}
-            className="flex items-center gap-4 mt-6 text-slate-500 dark:text-slate-400"
+            className="flex items-center gap-4 mt-6 text-slate-500 "
           >
             <a
               href="https://github.com/muthu-p29"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-purple transition-all"
+              className="p-2.5 rounded-full hover:bg-slate-100  hover:text-brand-purple transition-all"
               title="GitHub Profile"
             >
               <Github size={20} />
@@ -190,7 +190,7 @@ export default function Hero({ onScrollToSection, onOpenResume }: HeroProps) {
               href="https://linkedin.com/in/muthu-profile"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-teal transition-all"
+              className="p-2.5 rounded-full hover:bg-slate-100  hover:text-brand-teal transition-all"
               title="LinkedIn Profile"
             >
               <Linkedin size={20} />

@@ -4,7 +4,7 @@ import { certificationsData, achievementsData } from '../data';
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="py-20 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md scroll-mt-10 border-y border-[#9FCBAD]/25">
+    <section id="certifications" className="py-20 bg-white/40  backdrop-blur-md scroll-mt-10 border-y border-[#9FCBAD]/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Block */}
@@ -13,7 +13,7 @@ export default function Certifications() {
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-lime text-brand-purple border border-brand-sage/40 dark:bg-brand-purple/40 dark:text-brand-lime dark:border-brand-purple/60 mb-2"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-lime text-brand-purple border border-brand-sage/40    mb-2"
           >
             <Trophy size={12} className="text-brand-teal" />
             <span>Excellence Standard</span>
@@ -24,7 +24,7 @@ export default function Certifications() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl md:text-4xl font-bold font-display text-slate-900 dark:text-white"
+            className="text-3xl md:text-4xl font-bold font-display text-slate-900 "
           >
             Achievements & <span className="text-brand-teal">Certifications</span>
           </motion.h2>
@@ -36,7 +36,7 @@ export default function Certifications() {
           
           {/* Achievements Container */}
           <div className="space-y-6">
-            <h3 className="text-xl font-bold font-display text-slate-900 dark:text-white flex items-center gap-2">
+            <h3 className="text-xl font-bold font-display text-slate-900  flex items-center gap-2">
               <Trophy size={20} className="text-yellow-500 animate-bounce-slow" />
               Competitive Achievements
             </h3>
@@ -49,19 +49,19 @@ export default function Certifications() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
-                  className="p-5 sm:p-6 rounded-3xl border border-[#9FCBAD]/25 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs flex items-start gap-4 group hover:translate-x-1.5 hover:border-[#6EADBC] transition-all"
+                  className="p-5 sm:p-6 rounded-3xl border border-[#9FCBAD]/25  bg-white  shadow-xs flex items-start gap-4 group hover:translate-x-1.5 hover:border-[#6EADBC] transition-all"
                 >
-                  <div className="p-3 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform">
+                  <div className="p-3 rounded-xl bg-amber-500/10 text-amber-600  group-hover:scale-110 transition-transform">
                     <Trophy size={22} />
                   </div>
                   <div className="space-y-1">
                     <span className="text-xs font-mono font-bold text-brand-teal uppercase">
                       {ach.placement}
                     </span>
-                    <h4 className="text-base sm:text-lg font-bold font-display text-slate-900 dark:text-slate-100">
+                    <h4 className="text-base sm:text-lg font-bold font-display text-slate-900 ">
                       {ach.title}
                     </h4>
-                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                    <p className="text-xs sm:text-sm text-slate-500 ">
                       {ach.competition} • State-Level Event
                     </p>
                   </div>
@@ -69,8 +69,8 @@ export default function Certifications() {
               ))}
 
               {/* Hackathon detail showcase */}
-              <div className="p-5 sm:p-6 rounded-3xl border border-[#9FCBAD]/35 bg-[#F1F7D4]/40 dark:bg-[#4A4466]/10 dark:border-[#4A4466]/40 text-xs text-slate-650 dark:text-slate-350 leading-relaxed font-mono space-y-2">
-                <span className="font-bold text-brand-purple dark:text-brand-lime block">💡 HACKATHON FOCUS SUMMARY:</span>
+              <div className="p-5 sm:p-6 rounded-3xl border border-[#9FCBAD]/35 bg-[#F1F7D4]/40   text-xs text-slate-650  leading-relaxed font-mono space-y-2">
+                <span className="font-bold text-brand-purple  block">💡 HACKATHON FOCUS SUMMARY:</span>
                 Won top honours at the state-level hackathon with high performance application prototyping, presenting state management modules under restrictive timeline parameters. Proficient in delivering real-world product solutions quickly and pitching architectures cleanly.
               </div>
             </div>
@@ -78,7 +78,7 @@ export default function Certifications() {
 
           {/* Certifications Container */}
           <div className="space-y-6">
-            <h3 className="text-xl font-bold font-display text-slate-900 dark:text-white flex items-center gap-2">
+            <h3 className="text-xl font-bold font-display text-slate-900  flex items-center gap-2">
               <BookOpen size={20} className="text-brand-teal" />
               Verified NPTEL Credentials
             </h3>
@@ -91,17 +91,17 @@ export default function Certifications() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
-                  className="p-5 sm:p-6 rounded-3xl border border-[#9FCBAD]/25 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs flex items-start justify-between gap-4 group hover:border-[#6EADBC] transition-all"
+                  className="p-5 sm:p-6 rounded-3xl border border-[#9FCBAD]/25  bg-white  shadow-xs flex items-start justify-between gap-4 group hover:border-[#6EADBC] transition-all"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-xl bg-brand-lime text-brand-purple dark:bg-slate-800 dark:text-brand-lime group-hover:scale-110 transition-transform">
+                    <div className="p-3 rounded-xl bg-brand-lime text-brand-purple   group-hover:scale-110 transition-transform">
                       <Cpu size={22} className="text-brand-teal" />
                     </div>
                     <div className="space-y-1">
-                      <h4 className="text-base font-bold font-display text-slate-900 dark:text-slate-100">
+                      <h4 className="text-base font-bold font-display text-slate-900 ">
                         {cert.name}
                       </h4>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-slate-500 ">
                         Issued by: {cert.issuer}
                       </p>
                       {cert.details && (
@@ -112,16 +112,16 @@ export default function Certifications() {
                     </div>
                   </div>
 
-                  <span className="p-2 rounded bg-slate-50 dark:bg-slate-800 text-slate-400 group-hover:text-brand-teal transition-all flex items-center justify-center shrink-0">
+                  <span className="p-2 rounded bg-slate-50  text-slate-400 group-hover:text-brand-teal transition-all flex items-center justify-center shrink-0">
                     <ExternalLink size={14} />
                   </span>
                 </motion.div>
               ))}
 
               {/* Learning Note */}
-              <div className="p-5 sm:p-6 bg-white dark:bg-slate-900 rounded-3xl border border-[#9FCBAD]/25 flex items-start gap-3">
+              <div className="p-5 sm:p-6 bg-white  rounded-3xl border border-[#9FCBAD]/25 flex items-start gap-3">
                 <Sparkles size={18} className="text-brand-teal shrink-0 mt-0.5" />
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-500  leading-relaxed">
                   These certifications are verified through <strong>NPTEL (National Programme on Technology Enhanced Learning)</strong> which is run by premium premier research institutes such as the Indian Institutes of Technology (IITs) and Indian Institute of Science (IISc).
                 </p>
               </div>

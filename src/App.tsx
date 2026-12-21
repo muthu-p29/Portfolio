@@ -12,28 +12,8 @@ import ResumeModal from './components/ResumeModal';
 import { AnimatePresence } from 'motion/react';
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    // Check local storage or preference on mount
-    const saved = localStorage.getItem('theme');
-    if (saved) {
-      return saved === 'dark';
-    }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
-
   const [activeSection, setActiveSection] = useState<string>('home');
   const [resumeOpen, setResumeOpen] = useState<boolean>(false);
-
-  // Sync theme changes with document root
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [darkMode]);
 
   // Set up intersection observer for tracking active navbar links
   useEffect(() => {
@@ -76,14 +56,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen text-slate-800 dark:text-slate-100 bg-[#F1F7D4]/15 dark:bg-slate-950 flex flex-col transition-colors duration-300">
+    <div className="min-h-screen text-slate-800 bg-[#F1F7D4]/15 flex flex-col transition-colors duration-300">
       
       {/* Dynamic Sticky Header Navigation */}
-      <Navbar 
-        darkMode={darkMode} 
-        setDarkMode={setDarkMode} 
-        activeSection={activeSection} 
-      />
+      <Navbar activeSection={activeSection} />
 
       <main className="flex-grow">
         {/* Hero Banner Section */}
