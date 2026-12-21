@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Send, Mail, User, BookOpen, AlertCircle, CheckCircle2, MessageSquare } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -18,6 +19,7 @@ export default function Contact() {
   });
 
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [isSending, setIsSending] = useState(false);
 
   const validateForm = () => {
     let isValid = true;
@@ -54,40 +56,41 @@ export default function Contact() {
     return isValid;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validateForm()) return;
+    if (isSending || !validateForm()) return;
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setSubmitStatus('error');
+      return;
+    }
+
+    setIsSending(true);
+    setSubmitStatus('idle');
 
     try {
-      // Simulate sending to backend database by storing in LocalStorage
-      const newMessage = {
-        id: crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).substring(2, 9),
-        name: formData.name,
-        email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-        date: new Date().toLocaleString()
-      };
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject.trim(),
+          message: formData.message.trim()
+        },
+        { publicKey }
+      );
 
-      const saved = localStorage.getItem('muthu_portfolio_contacts');
-      let parsed = [];
-      if (saved) {
-        try {
-          parsed = JSON.parse(saved);
-        } catch (e) {
-          console.error(e);
-        }
-      }
-      const updated = [newMessage, ...parsed];
-      localStorage.setItem('muthu_portfolio_contacts', JSON.stringify(updated));
-      
       setSubmitStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
-      
-      // Auto reset success alert after 5s
-      setTimeout(() => setSubmitStatus('idle'), 5000);
     } catch {
       setSubmitStatus('error');
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -171,7 +174,7 @@ export default function Contact() {
             viewport={{ once: true }}
             className="lg:col-span-7 p-6 sm:p-8 rounded-3xl border border-[#9FCBAD]/25 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs"
           >
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
               {/* Name */}
               <div>
                 <label className="text-xs font-mono font-bold text-slate-500 uppercase block mb-1">
@@ -181,11 +184,11 @@ export default function Contact() {
                   <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
+                    name="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-xs sm:text-sm focus:outline-none focus:border-brand-teal transition-colors"
                     placeholder="E.g., Muthu P"
-                    required
                   />
                 </div>
                 {errors.name && <span className="text-[10px] text-red-500 font-mono mt-1 flex items-center gap-1"><AlertCircle size={10} /> {errors.name}</span>}
@@ -200,11 +203,11 @@ export default function Contact() {
                   <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="email"
+                    name="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-xs sm:text-sm focus:outline-none focus:border-brand-teal transition-colors"
                     placeholder="E.g., muthu@gmail.com"
-                    required
                   />
                 </div>
                 {errors.email && <span className="text-[10px] text-red-500 font-mono mt-1 flex items-center gap-1"><AlertCircle size={10} /> {errors.email}</span>}
@@ -219,11 +222,11 @@ export default function Contact() {
                   <BookOpen size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
+                    name="subject"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-xs sm:text-sm focus:outline-none focus:border-brand-teal transition-colors"
                     placeholder="E.g., Software Engineering Internship Opportunity"
-                    required
                   />
                 </div>
                 {errors.subject && <span className="text-[10px] text-red-500 font-mono mt-1 flex items-center gap-1"><AlertCircle size={10} /> {errors.subject}</span>}
@@ -235,12 +238,12 @@ export default function Contact() {
                   Your Message
                 </label>
                 <textarea
+                  name="message"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   rows={4}
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-xs sm:text-sm focus:outline-none focus:border-brand-teal transition-colors"
                   placeholder="Type your message details here..."
-                  required
                 />
                 {errors.message && <span className="text-[10px] text-red-500 font-mono mt-1 flex items-center gap-1"><AlertCircle size={10} /> {errors.message}</span>}
               </div>
@@ -255,7 +258,7 @@ export default function Contact() {
                     className="p-3.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs flex items-center gap-2 font-semibold"
                   >
                     <CheckCircle2 size={16} className="text-emerald-600" />
-                    <span>Your message has been submitted and stored locally! Thank you.</span>
+                    <span>Your message has been sent successfully. Thank you!</span>
                   </motion.div>
                 )}
                 
@@ -267,7 +270,7 @@ export default function Contact() {
                     className="p-3.5 rounded-xl bg-red-105 border border-red-300 text-red-800 text-xs flex items-center gap-2 font-semibold"
                   >
                     <AlertCircle size={16} className="text-red-600" />
-                    <span>An unexpected malfunction occurred. Please double-check the local state cache.</span>
+                    <span>We couldn't send your message right now. Please try again in a moment.</span>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -275,10 +278,11 @@ export default function Contact() {
               {/* Submit button */}
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl font-semibold bg-brand-purple hover:bg-opacity-95 text-white flex items-center justify-center gap-2 cursor-pointer transition-all hover:shadow-md hover:shadow-brand-purple/15 mt-2"
+                disabled={isSending}
+                className="w-full py-3 rounded-xl font-semibold bg-brand-purple hover:bg-opacity-95 text-white flex items-center justify-center gap-2 cursor-pointer transition-all hover:shadow-md hover:shadow-brand-purple/15 mt-2 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Send Direct Message
-                <Send size={15} />
+                {isSending ? 'Sending...' : 'Send Message'}
+                {!isSending && <Send size={15} />}
               </button>
             </form>
           </motion.div>
